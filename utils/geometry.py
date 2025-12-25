@@ -1,3 +1,4 @@
+'''utils/geometry.py'''
 from shapely.geometry import Polygon
 
 def calculate_iou(s_points: list[tuple], c_points: list[tuple]) -> float:

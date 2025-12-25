@@ -1,3 +1,4 @@
+'''main.py'''
 from ultralytics import YOLO
 from utils.slots_saver import save_slots
 from utils.slots_reader import read_slots

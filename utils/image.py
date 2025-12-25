@@ -1,3 +1,4 @@
+'''utils/image.py'''
 from .slots_reader import read_slots
 from .geometry import calculate_iou
 
@@ -87,5 +88,35 @@ def make_image(slots_path: str, image_path: str, model_path: str, output_path: s
             draw_transparent_polygon(img, pts, TEXT_COLOR, alpha=0.1)
             
             cv2.polylines(img, [pts], isClosed=True, color=TEXT_COLOR, thickness=1)
+
+    cv2.imwrite(output_path, img)
+
+def render_parking_status(
+    image_path: str,
+    slots: list[dict],
+    statuses: list[dict],
+    output_path: str
+):
+    import cv2
+    import numpy as np
+
+    img = cv2.imread(image_path)
+    img = cv2.resize(img, (512, 512))
+
+    for slot in slots:
+        status = next(
+            s for s in statuses if s["slot_id"] == slot["id"]
+        )
+
+        if status["status"] == "free":
+            color = COLOR_FREE
+        elif status["status"] == "partially_occupied":
+            color = COLOR_PARTIAL
+        else:
+            color = COLOR_OCCUPIED
+
+        pts = np.array(slot["points"], np.int32).reshape((-1, 1, 2))
+        draw_transparent_polygon(img, pts, color, alpha=0.3)
+        cv2.polylines(img, [pts], True, color, 1)
 
     cv2.imwrite(output_path, img)

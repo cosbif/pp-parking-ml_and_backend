@@ -1,3 +1,4 @@
+'''utils/slots_remover.py'''
 import sys
 
 def delete_slot(slot_id: int, slots_path: str = "../slots/1.txt", buffer_path: str = "../slots/buffer.txt") -> None:

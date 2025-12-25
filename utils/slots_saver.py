@@ -1,3 +1,4 @@
+'''utils/slots_saver.py'''
 def save_slots(model_path: str, 
                image_path: str, 
                file_path: str, 

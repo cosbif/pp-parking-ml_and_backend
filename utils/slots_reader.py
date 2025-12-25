@@ -1,3 +1,4 @@
+'''utils/slots_reader.py'''
 def read_slots(file_path: str) -> list[dict]:
     """
     Читает точки выделений парковочных мест из файла

@@ -1,3 +1,4 @@
+'''control.pyw'''
 import utils.slots_saver
 import utils.slots_remover
 import utils.image

@@ -5,6 +5,7 @@ __pypackages__/
 *.tmp
 *.ipynb_checkpoints/
 .DS_Store
+*.db
 *.py[codz]
 *$py.class
 
@@ -22,6 +23,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.env
 
 # Distribution / packaging
 .Python
@@ -42,3 +44,14 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+
+# Runtime data
+parking.db
+media/
+temp/
+slots/
+models/
+
+# IDE
+.idea/
+.vscode/
