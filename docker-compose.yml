@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: .
+    image: parking-backend:latest
+    container_name: parking_backend
+    volumes:
+      - ./parking.db:/app/parking.db
+      - ./media:/app/media
+      - ./slots:/app/slots
+      - ./models:/app/models
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    restart: always
+
+  frontend:
+    build: ./parking-frontend
+    image: parking-frontend:latest
+    container_name: parking_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  media_data:
+  db_data:

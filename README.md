@@ -1,4 +1,4 @@
-# PP Parking Backend
+# PP Parking
 
 Сервис для определения занятости парковочных мест по фотографиям.
 
@@ -17,11 +17,16 @@
 - OpenCV
 - JWT
 
-## Установка
+## Запуск
+```
+git clone https://github.com/cosbif/pp-parking-ml_and_backend.git
+cd pp-parking-ml_and_backend
 
-```bash
-git clone https://github.com/yourname/pp-parking-ml.git
-cd pp-parking-ml
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+docker compose up --build
+```
+
+Backend (API, Swagger):
+http://localhost:8000/docs
+
+Frontend:
+http://localhost:5173
